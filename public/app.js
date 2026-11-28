@@ -680,7 +680,7 @@ function renderRecipients() {
   const avgCount = counts.reduce((a, b) => a + b, 0) / Math.max(1, recipients.length);
 
   grid.innerHTML = recipients.map(r => {
-    const spent = (stats.byRecipient?.[r.id]?.spent || 0);
+    const spent = (stats.byRecipient?.[r.id] || 0);
     const remaining = Math.max(0, (r.budget || 0) - spent);
     const ideas = allIdeas.filter(i => i.recipientId === r.id);
     const ideaCount = ideas.length;
