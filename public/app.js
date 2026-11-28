@@ -696,7 +696,7 @@ function renderRecipients() {
     const pointerEvents = pinLocked ? 'none' : 'auto';
 
     return `
-      <div class="recipient-card${cardDisabled}" data-id="${r.id}" style="border-color: ${borderColor}">
+      <div class="recipient-card${cardDisabled}" data-id="${r.id}" style="border-color: ${borderColor}; cursor: pointer;" onclick="viewCards('${r.id}')">
         <div class="recipient-header" style="pointer-events: ${pointerEvents}">
           <div class="recipient-info">
             <h3>${escapeHtml(r.name)}</h3>
@@ -723,9 +723,8 @@ function renderRecipients() {
           ${(r.dislikes || []).map(d => `<span class="tag tag-warning">⚠ ${escapeHtml(d)}</span>`).join('')}
           ${(r.allergies || []).map(a => `<span class="tag tag-danger">⛔ ${escapeHtml(a)}</span>`).join('')}
         </div>
-        <div class="recipient-actions" style="pointer-events: ${pointerEvents}">
+        <div class="recipient-actions" style="pointer-events: ${pointerEvents}" onclick="event.stopPropagation()">
           <button class="btn btn-small" onclick="generateIdeas('${r.id}')">Generate</button>
-          <button class="btn btn-small btn-primary" onclick="viewCards('${r.id}')">View Gifts</button>
           <button class="btn btn-small" onclick="openEditRecipientModal('${r.id}')">Edit</button>
           <button class="btn btn-small btn-danger" onclick="deleteRecipient('${r.id}')">Delete</button>
         </div>
