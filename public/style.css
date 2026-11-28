@@ -394,6 +394,12 @@ body::before {
 .tag.tag-warning { color: var(--warning); border-color: var(--warning); }
 .tag.tag-danger { color: var(--danger); border-color: var(--danger); }
 
+/* Arrived - needs wrapping indicator */
+.idea-card[data-status="Arrived"] {
+  border-left: 4px solid var(--warning);
+  box-shadow: inset 4px 0 0 var(--warning);
+}
+
 .recipient-actions {
   display: flex;
   gap: 8px;

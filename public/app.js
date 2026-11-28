@@ -815,7 +815,7 @@ function renderCards() {
             <button class="btn" onclick="resetIdeaStatus('${i.id}')">Reset</button>
             <button class="btn btn-danger" onclick="deleteIdea('${i.id}')">Delete</button>
           ` : i.status === 'Arrived' ? `
-            <button class="btn btn-primary" onclick="updateIdeaStatus('${i.id}')" style="background: var(--accent); border-color: var(--accent);">Mark Wrapped</button>
+            <button class="btn btn-primary" onclick="updateIdeaStatus('${i.id}')" style="background: var(--danger); border-color: var(--danger);">Mark Wrapped</button>
             <button class="btn" onclick="openProductPicker('${i.id}')">Find Products</button>
             <button class="btn" onclick="resetIdeaStatus('${i.id}')">Reset</button>
             <button class="btn btn-danger" onclick="deleteIdea('${i.id}')">Delete</button>
