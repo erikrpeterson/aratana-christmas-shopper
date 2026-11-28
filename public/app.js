@@ -336,14 +336,14 @@ async function loadRecipients() {
 
 async function loadStats() {
   try {
-    const res = await apiFetch(`${API}/stats`);
+    const res = await apiFetch(`${API}/stats?t=${Date.now()}`);
     stats = await res.json();
   } catch (e) { stats = {}; }
 }
 
 async function loadIdeas() {
   try {
-    const res = await apiFetch(`${API}/ideas`);
+    const res = await apiFetch(`${API}/ideas?t=${Date.now()}`);
     allIdeas = await res.json();
   } catch (e) { allIdeas = []; }
 }
