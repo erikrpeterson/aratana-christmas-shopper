@@ -703,8 +703,18 @@ function renderRecipients() {
             <p>${escapeHtml(r.relationship)}${r.age ? ` • Age ${r.age}` : ''}</p>
           </div>
           <div class="recipient-budget">
-            <div class="budget-value">$${remaining.toFixed(2)}</div>
-            <div class="budget-label">of $${(r.budget || 0).toFixed(2)}</div>
+            <div class="budget-row">
+              <span class="budget-label">Spent</span>
+              <span class="budget-value spent-value">$${spent.toFixed(2)}</span>
+            </div>
+            <div class="budget-row">
+              <span class="budget-label">Remaining</span>
+              <span class="budget-value remaining-value ${remaining < 0 ? 'danger' : ''}">$${remaining.toFixed(2)}</span>
+            </div>
+            <div class="budget-row">
+              <span class="budget-label">Budget</span>
+              <span class="budget-value">$${(r.budget || 0).toFixed(2)}</span>
+            </div>
           </div>
         </div>
         ${badgeClass ? `<span class="recipient-badge ${badgeClass}">${badgeText}</span>` : ''}

@@ -340,23 +340,39 @@ body::before {
 }
 
 .recipient-budget {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 100px;
   text-align: right;
-  min-width: 80px;
 }
 
-.budget-value {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--accent);
+.budget-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
 }
 
-.budget-label {
+.budget-row .budget-label {
   font-size: 0.7rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  white-space: nowrap;
 }
+
+.budget-row .budget-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.budget-row .budget-value.danger { color: var(--danger); }
+.budget-row .budget-value.spent-value { color: var(--warning); }
 
 .tags {
   display: flex;
